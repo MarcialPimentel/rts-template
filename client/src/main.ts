@@ -1,3 +1,4 @@
+import "./theme.css";
 import "./style.css";
 import { GameScreen } from "./game/game_screen";
 import { LocalSession } from "./game/local_session";

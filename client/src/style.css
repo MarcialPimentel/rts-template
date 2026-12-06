@@ -1,15 +1,4 @@
-:root {
-  --bg: #0b0f0a;
-  --panel: rgba(12, 17, 14, 0.92);
-  --line: rgba(255, 255, 255, 0.12);
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --blue: #3b82f6;
-  --red: #ef4444;
-  --gold: #facc15;
-  color-scheme: dark;
-}
-
+/* Layout and components. Every colour and font comes from theme.css: change the look there. */
 * {
   box-sizing: border-box;
 }
@@ -20,40 +9,46 @@ body {
   height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font);
   overflow: hidden;
   user-select: none;
 }
 
 button {
   font: inherit;
-  color: var(--text);
-  background: #1e293b;
+  color: var(--button-text);
+  background: var(--button);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 8px 14px;
   cursor: pointer;
 }
 button:hover:not(:disabled) {
-  background: #273449;
+  background: var(--button-hover);
 }
 button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 button.primary {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 button.armed {
-  border-color: var(--red);
-  color: #fecaca;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 input {
   font: inherit;
   color: var(--text);
-  background: #0f172a;
+  background: var(--input);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 8px 12px;
@@ -99,10 +94,10 @@ input {
   font-size: 44px;
   font-weight: 700;
   letter-spacing: 0.25em;
-  color: var(--gold);
+  color: var(--highlight);
 }
 .menu .error {
-  color: #fca5a5;
+  color: var(--danger);
   min-height: 1.2em;
   margin: 0;
 }
@@ -115,7 +110,7 @@ input {
   width: 28px;
   height: 28px;
   border: 3px solid var(--line);
-  border-top-color: var(--gold);
+  border-top-color: var(--highlight);
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
 }
@@ -148,7 +143,7 @@ input {
   font-variant-numeric: tabular-nums;
 }
 .hud-gold {
-  color: var(--gold);
+  color: var(--highlight);
   font-weight: 600;
 }
 .hud-status {
@@ -198,17 +193,17 @@ input {
   overflow: hidden;
 }
 .slot.filled {
-  background: rgba(59, 130, 246, 0.35);
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 .slot.filled i {
   position: absolute;
   left: 0;
   bottom: 0;
   height: 4px;
-  background: var(--gold);
+  background: var(--highlight);
 }
 .slot.pending {
-  background: rgba(148, 163, 184, 0.25);
+  background: color-mix(in srgb, var(--muted) 25%, transparent);
 }
 
 .overlay {
@@ -217,7 +212,7 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--overlay);
 }
 .overlay.hidden {
   display: none;
@@ -235,10 +230,10 @@ input {
   font-size: 34px;
 }
 .overlay h2.win {
-  color: #86efac;
+  color: var(--good);
 }
 .overlay h2.lose {
-  color: #fca5a5;
+  color: var(--danger);
 }
 .overlay .actions {
   display: flex;
@@ -253,8 +248,9 @@ input {
   transform: translateX(-50%);
   padding: 8px 16px;
   border-radius: 8px;
-  background: rgba(127, 29, 29, 0.9);
-  border: 1px solid var(--red);
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid var(--danger);
   font-weight: 600;
 }
 .banner.hidden {
@@ -272,7 +268,7 @@ input {
   display: block;
   height: 100%;
   width: 0;
-  background: var(--gold);
+  background: var(--highlight);
   transition: width 0.25s linear;
 }
 
@@ -303,7 +299,7 @@ input {
   text-align: left;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #111827;
+  background: var(--card);
 }
 .player-card.is-ready {
   border-color: var(--pc);
@@ -330,7 +326,7 @@ input {
   font-size: 13px;
 }
 .player-card.is-ready .status {
-  color: #86efac;
+  color: var(--good);
 }
 .colors {
   display: flex;
@@ -352,10 +348,10 @@ input {
 }
 .color-pick:hover:not(:disabled) {
   background: var(--pc);
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: var(--muted);
 }
 .color-pick.selected {
-  border-color: #fff;
+  border-color: var(--focus);
 }
 .color-pick:disabled {
   opacity: 0.2;
@@ -363,6 +359,6 @@ input {
 .countdown {
   font-size: 20px;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--highlight);
 }
 .menu { overflow-y: auto; }
