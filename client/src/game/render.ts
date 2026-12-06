@@ -21,7 +21,7 @@ export function renderWorld(
   opts: RenderOptions,
 ): void {
   const { width, height } = ctx.canvas;
-  ctx.fillStyle = "#0b0f0a";
+  ctx.fillStyle = COLORS.background;
   ctx.fillRect(0, 0, width, height);
 
   drawGround(ctx, camera, game);
@@ -134,7 +134,7 @@ function drawEntity(
     roundRect(ctx, p.x - size / 2, p.y - size / 2, size, size, 8);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = "#e2e8f0";
+    ctx.fillStyle = COLORS.label;
     ctx.font = `600 ${Math.max(11, 14 * camera.scale)}px system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";

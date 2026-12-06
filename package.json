@@ -16,7 +16,8 @@
     "build:server": "node scripts/build-server.mjs",
     "start:server": "node server/dist/index.js",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:theme": "node scripts/check-theme.mjs"
   },
   "dependencies": {
     "ws": "^8.22.0"
