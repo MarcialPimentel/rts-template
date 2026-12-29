@@ -13,7 +13,7 @@ The document has two layers:
 - **Template core** (sections marked *Core*): architecture, simulation, commands, networking, project layout, deployment and testing. Future games reuse these unchanged. Changing a Core rule is a deliberate decision recorded in the Decision log.
 - **Game layer** (sections marked *Game layer*): content, stats, map and win condition. Every new game replaces this layer.
 
-**Starting a new game from this template:** copy the repo, keep every Core section, rewrite the Game layer section, and add the new game's decisions to the Decision log.
+**Starting a new game from this template:** copy the repo, keep every Core section, rewrite the Game layer section, and add the new game's decisions to the Decision log. The template's look is not Core: `client/src/theme.css` is a grey placeholder, and the new game gets its own art direction and theme (including the lobby and menus) before its first playable. CI's `check:theme` blocks client changes in a copy until it does.
 
 ### Rules for AI sessions
 
@@ -331,6 +331,7 @@ Record every change to a Core rule here, newest first, with the reason.
 | 2026-10-25 | Server-authoritative state sync over deterministic lockstep | Floating-point determinism across machines isn't guaranteed; desync bugs are hard to debug in AI-written code |
 | 2026-10-25 | WebSockets over WebRTC | Browsers cannot use UDP; WebRTC needs a signaling server and has NAT issues |
 | 2026-10-25 | No workers in the PoC; passive income | Harvesting adds pathing and AI work without testing networking |
+| 2026-12-06 | The template's look moves to one theme file with a grey placeholder; copies must replace it before their first playable (CI `check:theme`) | Every game copied from the template kept its dark palette and lobby, so they all looked alike. The template should give the code, not the look |
 
 **Open questions:**
 

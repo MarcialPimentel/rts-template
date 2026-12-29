@@ -15,6 +15,7 @@ Read `docs/GDD.md` in full. It is the source of truth. If a request conflicts wi
 - **Content lives in `shared/data/`**, not hard-coded in systems.
 - **Server URL is one config value** (`VITE_SERVER_URL`). Never hard-code it.
 - **Instant input feedback** on the client, and a "waking up the server" screen instead of a silent hang.
+- **The template gives the code, not the look.** Every colour and font lives in `client/src/theme.css`; `style.css` and `client/src/game/colors.ts` only read its tokens. The template's theme is a grey placeholder. A game copied from it gets its own art direction (`/game-art-direction`) and replaces `theme.css`, and restyles the lobby and menus to fit its world, before its first playable. `npm run check:theme` enforces this in CI.
 - **Toolchain pinned**: Node version in `.nvmrc`, packages in `package-lock.json`. Upgrades get their own pull request.
 
 ## Commands
@@ -23,6 +24,7 @@ Read `docs/GDD.md` in full. It is the source of truth. If a request conflicts wi
 - `npm run dev` — server on :8080 plus client dev server on :5173
 - `npm test` — Vitest (simulation and server integration tests)
 - `npm run typecheck` — TypeScript strict check
+- `npm run check:theme` — theme gate (see above)
 - `npm run build` — client to `client/dist`, server to `server/dist`
 
 ## How to work
